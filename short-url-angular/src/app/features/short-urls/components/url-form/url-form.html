@@ -1,0 +1,29 @@
+<div class="card shadow-sm">
+  <div class="card-body">
+    <h5 class="card-title">
+      <i class="bi bi-plus-circle"></i> Add New URL
+    </h5>
+    
+    <form [formGroup]="urlForm" (ngSubmit)="onSubmit()">
+      <div class="row g-3">
+        <div class="col-md-9">
+          <input 
+            type="url" 
+            formControlName="originalUrl" 
+            class="form-control" 
+            [class.is-invalid]="submitted && f['originalUrl'].errors"
+            placeholder="Enter URL (e.g., https://example.com)">
+          <div class="invalid-feedback" *ngIf="submitted && f['originalUrl'].errors">
+            <div *ngIf="f['originalUrl'].errors['required']">URL is required</div>
+            <div *ngIf="f['originalUrl'].errors['pattern']">Please enter a valid URL starting with http:// or https://</div>
+          </div>
+        </div>
+        <div class="col-md-3">
+          <button type="submit" class="btn btn-primary w-100">
+            <i class="bi bi-magic"></i> Shorten
+          </button>
+        </div>
+      </div>
+    </form>
+  </div>
+</div>

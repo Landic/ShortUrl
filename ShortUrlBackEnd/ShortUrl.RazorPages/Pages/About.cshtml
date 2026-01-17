@@ -1,0 +1,66 @@
+﻿@page
+@model ShortUrl.RazorPages.Pages.AboutModel
+@{
+    ViewData["Title"] = "About URL Shortener";
+}
+
+<div class="container mt-5">
+    <div class="row">
+        <div class="col-md-8 offset-md-2">
+            <h1 class="mb-4">@ViewData["Title"]</h1>
+
+            @if (TempData["SuccessMessage"] != null)
+            {
+                <div class="alert alert-success alert-dismissible fade show" role="alert">
+                    @TempData["SuccessMessage"]
+                    <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                </div>
+            }
+
+            @if (Model.IsAdmin)
+            {
+                <form method="post" class="mb-4">
+                    <div class="mb-3">
+                        <label asp-for="Description" class="form-label">Algorithm Description</label>
+                        <textarea asp-for="Description" class="form-control" rows="10"></textarea>
+                        <span asp-validation-for="Description" class="text-danger"></span>
+                    </div>
+                    <button type="submit" class="btn btn-primary">
+                        <i class="bi bi-save"></i> Save Description
+                    </button>
+                </form>
+            }
+            else
+            {
+                <div class="card">
+                    <div class="card-body">
+                        <h5 class="card-title">How It Works</h5>
+                        <div class="algorithm-description">
+                            @Html.Raw(Model.Description?.Replace("\n", "<br/>") ?? "No description available.")
+                        </div>
+                    </div>
+                </div>
+            }
+
+            <hr class="my-4" />
+
+            <div class="card bg-light">
+                <div class="card-body">
+                    <h5 class="card-title">Technical Details</h5>
+                    <ul>
+                        <li><strong>Base-62 Encoding:</strong> Uses alphanumeric characters (a-z, A-Z, 0-9)</li>
+                        <li><strong>Minimum Length:</strong> 6 characters</li>
+                        <li><strong>Hash Function:</strong> Custom hash for security and uniqueness</li>
+                        <li><strong>Collision Prevention:</strong> Database-level unique constraints</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

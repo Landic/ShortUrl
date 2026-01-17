@@ -1,0 +1,41 @@
+﻿@page
+@model ShortUrl.RazorPages.Pages.RegisterModel
+
+<h2>Register</h2>
+
+@if (!string.IsNullOrEmpty(Model.ErrorMessage))
+{
+    <div style="color: red; margin-bottom: 10px;">
+        @Model.ErrorMessage
+    </div>
+}
+
+<form method="post">
+    <div>
+        <label>Username</label>
+        <input asp-for="RegisterData.UserName" />
+        <span asp-validation-for="RegisterData.UserName"></span>
+    </div>
+
+    <div>
+        <label>Password</label>
+        <input asp-for="RegisterData.Password" type="password" />
+        <span asp-validation-for="RegisterData.Password"></span>
+    </div>
+
+    <div>
+        <label>Confirm Password</label>
+        <input asp-for="RegisterData.ConfirmPassword" type="password" />
+        <span asp-validation-for="RegisterData.ConfirmPassword"></span>
+    </div>
+
+    <button type="submit">Register</button>
+</form>
+
+<p>
+    <a asp-page="Login">Back to Login</a>
+</p>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}
